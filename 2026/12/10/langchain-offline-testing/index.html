@@ -10,15 +10,15 @@
   <meta name="generator" content="hexo-theme-yilia-plus">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   
-  <meta name="description" content="想验证来源去重时，如果一导入模块就要等嵌入模型加载、启动输入循环，测试成本会很高。把主流程和数据处理拆开后，可以用固定文档和一条假链验证上一节的代码。">
+  <meta name="description" content="前面已经实现了带来源的多轮 RAG。现在想单独测试文档拼接和来源去重，却可能遇到一个问题：导入模块时就开始加载嵌入模型，甚至直接进入输入循环。将初始化、主流程和数据处理函数分开后，就可以用固定文档和模拟回答链测试这些功能，省去反复调用模型的开销。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="LangChain 进阶笔记（四）：代码组织与离线测试">
 <meta property="og:url" content="https://ylanren.github.io/2026/12/10/langchain-offline-testing/index.html">
 <meta property="og:site_name" content="Ylanren 的星光笔记">
-<meta property="og:description" content="想验证来源去重时，如果一导入模块就要等嵌入模型加载、启动输入循环，测试成本会很高。把主流程和数据处理拆开后，可以用固定文档和一条假链验证上一节的代码。">
+<meta property="og:description" content="前面已经实现了带来源的多轮 RAG。现在想单独测试文档拼接和来源去重，却可能遇到一个问题：导入模块时就开始加载嵌入模型，甚至直接进入输入循环。将初始化、主流程和数据处理函数分开后，就可以用固定文档和模拟回答链测试这些功能，省去反复调用模型的开销。">
 <meta property="og:locale">
 <meta property="article:published_time" content="2026-12-10T02:33:35.000Z">
-<meta property="article:modified_time" content="2026-12-10T02:35:59.203Z">
+<meta property="article:modified_time" content="2026-12-10T07:55:38.419Z">
 <meta property="article:author" content="ylanren">
 <meta property="article:tag" content="LangChain">
 <meta property="article:tag" content="Python">
@@ -231,7 +231,7 @@
       <!-- 百度字体平台:http://fontstore.baidu.com/static/editor/index.html -->
       <i class="icon-statistics"></i>
       <span class="post-meta-item-text"> 字数统计:</span>
-      <span class="post-count">587字</span>
+      <span class="post-count">734字</span>
     </span>
   </span>
 
@@ -251,22 +251,22 @@
   
   <div class="article-entry" itemprop="articleBody">
     
-    <p>想验证来源去重时，如果一导入模块就要等嵌入模型加载、启动输入循环，测试成本会很高。把主流程和数据处理拆开后，可以用固定文档和一条假链验证上一节的代码。</p>
+    <p>前面已经实现了带来源的多轮 RAG。现在想单独测试文档拼接和来源去重，却可能遇到一个问题：导入模块时就开始加载嵌入模型，甚至直接进入输入循环。将初始化、主流程和数据处理函数分开后，就可以用固定文档和模拟回答链测试这些功能，省去反复调用模型的开销。</p>
 <span id="more"></span>
 
-<h2 id="把初始化移入-main"><a href="#把初始化移入-main" class="headerlink" title="把初始化移入 main"></a>把初始化移入 main</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    <span class="comment"># 初始化模型和检索器，创建问答链，然后运行输入循环。</span></span><br><span class="line">    <span class="keyword">pass</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+<h2 id="将初始化逻辑放进-main"><a href="#将初始化逻辑放进-main" class="headerlink" title="将初始化逻辑放进 main()"></a>将初始化逻辑放进 main()</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    <span class="comment"># 初始化模型和检索器，创建问答链，然后运行输入循环。</span></span><br><span class="line">    <span class="keyword">pass</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
 
-<p>Python 导入模块时会执行顶层语句。把初始化放进 <code>main()</code>，将 <code>format_docs</code>、<code>get_sources</code> 和 <code>answer_with_sources</code> 定义在模块顶层，测试就可以单独导入它们。上一节把回答链作为 <code>answer_with_sources</code> 的参数传入，这个参数也是替换模型的入口。</p>
-<p>如果将这些函数放在 <code>splitter_demo.py</code>，可以先执行下面这条命令确认导入时只出现预期的输出。</p>
+<p>Python 在导入模块时会执行其中的顶层语句。因此，可以将模型和检索器的初始化放进 <code>main()</code>，而 <code>format_docs</code>、<code>get_sources</code> 和 <code>answer_with_sources</code> 等函数仍定义在模块顶层。这样测试脚本就能单独导入所需函数。上一篇将回答链作为参数传给 <code>answer_with_sources</code>，这里正好可以利用这个参数替换真实模型。</p>
+<p>假设这些函数都放在 <code>splitter_demo.py</code> 中，可以先执行下面的命令，检查模块导入时是否只有预期的输出。</p>
 <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python <span class="literal">-c</span> <span class="string">&quot;import splitter_demo; print(&#x27;导入完成&#x27;)&quot;</span></span><br></pre></td></tr></table></figure>
 
 <h2 id="用固定文档验证拼接和去重"><a href="#用固定文档验证拼接和去重" class="headerlink" title="用固定文档验证拼接和去重"></a>用固定文档验证拼接和去重</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> langchain_core.documents <span class="keyword">import</span> Document</span><br><span class="line"><span class="keyword">from</span> splitter_demo <span class="keyword">import</span> format_docs, get_sources</span><br><span class="line"></span><br><span class="line">docs = [</span><br><span class="line">    Document(page_content=<span class="string">&quot;第一段&quot;</span>, metadata=&#123;<span class="string">&quot;source&quot;</span>: <span class="string">&quot;notes.txt&quot;</span>&#125;),</span><br><span class="line">    Document(page_content=<span class="string">&quot;第二段&quot;</span>, metadata=&#123;<span class="string">&quot;source&quot;</span>: <span class="string">&quot;notes.txt&quot;</span>&#125;),</span><br><span class="line">]</span><br><span class="line"></span><br><span class="line"><span class="keyword">assert</span> format_docs(docs) == <span class="string">&quot;第一段\n\n第二段&quot;</span></span><br><span class="line"><span class="keyword">assert</span> get_sources(docs) == [<span class="string">&quot;notes.txt&quot;</span>]</span><br><span class="line"><span class="keyword">assert</span> format_docs([]) == <span class="string">&quot;&quot;</span></span><br><span class="line"><span class="keyword">assert</span> get_sources([]) == []</span><br></pre></td></tr></table></figure>
 
-<p>这些断言覆盖了正常拼接、重复来源和空输入。<code>assert</code> 适合检查测试预期，正式输入校验应显式抛出异常或返回错误。</p>
-<h2 id="用假链验证传进模型的内容"><a href="#用假链验证传进模型的内容" class="headerlink" title="用假链验证传进模型的内容"></a>用假链验证传进模型的内容</h2><p>把下面的代码接在同一个测试脚本中。假链检查提示词需要的两个字段，再返回固定的测试回答。</p>
+<p>这几条断言分别检查了文档拼接、重复来源去重和空列表输入的处理结果。<code>assert</code> 用来判断测试结果是否符合预期；正式程序中的输入校验则应通过显式异常或错误返回值处理。</p>
+<h2 id="使用模拟链检查传给模型的数据"><a href="#使用模拟链检查传给模型的数据" class="headerlink" title="使用模拟链检查传给模型的数据"></a>使用模拟链检查传给模型的数据</h2><p>接着在同一个测试脚本中构造一条模拟回答链，检查传入的 <code>query</code> 和 <code>context</code> 是否正确，然后返回预先设置好的回答。</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> langchain_core.runnables <span class="keyword">import</span> RunnableLambda</span><br><span class="line"><span class="keyword">from</span> splitter_demo <span class="keyword">import</span> answer_with_sources</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">fake_answer</span>(<span class="params">inputs</span>):</span><br><span class="line">    <span class="keyword">assert</span> inputs[<span class="string">&quot;query&quot;</span>] == <span class="string">&quot;测试问题&quot;</span></span><br><span class="line">    <span class="keyword">assert</span> inputs[<span class="string">&quot;context&quot;</span>] == <span class="string">&quot;第一段\n\n第二段&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;模拟回答&quot;</span></span><br><span class="line"></span><br><span class="line">fake_chain = RunnableLambda(fake_answer)</span><br><span class="line"><span class="keyword">assert</span> answer_with_sources(</span><br><span class="line">    &#123;<span class="string">&quot;docs&quot;</span>: docs, <span class="string">&quot;query&quot;</span>: <span class="string">&quot;测试问题&quot;</span>&#125;,</span><br><span class="line">    fake_chain,</span><br><span class="line">) == &#123;<span class="string">&quot;answer&quot;</span>: <span class="string">&quot;模拟回答&quot;</span>, <span class="string">&quot;sources&quot;</span>: [<span class="string">&quot;notes.txt&quot;</span>]&#125;</span><br></pre></td></tr></table></figure>
 
-<p>可以继续用假组件检查空历史时是否跳过改写，或用本地异常测试工具是否在达到失败上限后停用。真实问题的召回效果、模型改写质量和工具选择，则需要带真实资料或模型的测试。</p>
+<p>类似的思路还可以用来检查没有历史记录时是否跳过问题改写，或者通过模拟工具异常，测试达到失败上限后的处理逻辑。离线测试主要关注程序的数据传递和分支行为。至于真实问题的检索效果、模型改写质量以及工具选择是否合理，还需要使用实际资料或模型进一步验证。</p>
 <p><a href="/2026/12/10/langchain-advanced-notes/">系列目录</a> · <a href="/2026/12/10/langchain-conversational-rag/">上一篇：带来源的多轮 RAG</a> · <a href="/2026/12/10/langchain-tool-calling/">下一篇：工具调用与失败控制</a></p>
 
     
@@ -433,7 +433,7 @@
                 </span>
                 <span class="tooltip-content">
                     <div class="toc-article">
-                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8A%E5%88%9D%E5%A7%8B%E5%8C%96%E7%A7%BB%E5%85%A5-main"><span class="toc-number">1.</span> <span class="toc-text">把初始化移入 main</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E5%9B%BA%E5%AE%9A%E6%96%87%E6%A1%A3%E9%AA%8C%E8%AF%81%E6%8B%BC%E6%8E%A5%E5%92%8C%E5%8E%BB%E9%87%8D"><span class="toc-number">2.</span> <span class="toc-text">用固定文档验证拼接和去重</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E5%81%87%E9%93%BE%E9%AA%8C%E8%AF%81%E4%BC%A0%E8%BF%9B%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%86%85%E5%AE%B9"><span class="toc-number">3.</span> <span class="toc-text">用假链验证传进模型的内容</span></a></li></ol>
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%86%E5%88%9D%E5%A7%8B%E5%8C%96%E9%80%BB%E8%BE%91%E6%94%BE%E8%BF%9B-main"><span class="toc-number">1.</span> <span class="toc-text">将初始化逻辑放进 main()</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E5%9B%BA%E5%AE%9A%E6%96%87%E6%A1%A3%E9%AA%8C%E8%AF%81%E6%8B%BC%E6%8E%A5%E5%92%8C%E5%8E%BB%E9%87%8D"><span class="toc-number">2.</span> <span class="toc-text">用固定文档验证拼接和去重</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E6%A8%A1%E6%8B%9F%E9%93%BE%E6%A3%80%E6%9F%A5%E4%BC%A0%E7%BB%99%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%95%B0%E6%8D%AE"><span class="toc-number">3.</span> <span class="toc-text">使用模拟链检查传给模型的数据</span></a></li></ol>
                     </div>
                 </span>
             </div>
