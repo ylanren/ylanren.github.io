@@ -224,6 +224,25 @@ body::after { bottom: -15rem; left: 20%; background: rgba(174, 207, 255, .17); }
 #footer { color: #91839b; }
 #footer a { color: #ac6d8c; }
 #footer .footer-right span { color: var(--sakura); }
+.article-traffic { margin-top: 12px; }
+.site-traffic { margin: 10px 16px 0; text-align: center; }
+.visitor-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: linear-gradient(110deg, rgba(255, 244, 249, .82), rgba(241, 238, 255, .76));
+  color: #695a80;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.visitor-count .icon { color: #98618c; font-size: 12px; }
+.visitor-count-result { white-space: nowrap; }
+.visitor-count-result strong { font-weight: 650; font-variant-numeric: tabular-nums; }
+.visitor-count-demo { color: #76566e; font-size: 10px; }
 .page-reward-btn { background: linear-gradient(135deg, #f7b1c6, #aaa5e4); }
 
 /* Homepage editorial layer */

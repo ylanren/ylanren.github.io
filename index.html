@@ -235,10 +235,12 @@
   </div>
   
   
-    <article id="post-langchain-advanced-notes" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-LangChain进阶学习笔记：从结构化输出到工具调用" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
+    
       <header class="article-header">
+  
   
   
     <h1 itemprop="name">
@@ -250,8 +252,7 @@
 
 
   
-  
-<a href="/2026/12/10/langchain-advanced-notes/" class="archive-article-date">
+  <a href="/2026/12/10/langchain-advanced-notes/" class="archive-article-date">
         <time datetime="2026-12-10T02:33:35.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-10</time>
 </a>
 
@@ -259,6 +260,8 @@
   
     
 
+  
+  
   
   </header>
   
@@ -342,331 +345,12 @@
 
 
   
-    <article id="post-langchain-offline-testing" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-LangChain进阶笔记（三）：带来源的多轮RAG" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
+    
     
       <header class="article-header">
   
-  
-    <h1 itemprop="name">
-	
-	  <a class="article-title" href="/2026/12/10/langchain-offline-testing/" target="_blank">LangChain 进阶笔记（四）：代码组织与离线测试</a>
-  
-    </h1>
-  
-
-
-  
-  
-<a href="/2026/12/10/langchain-offline-testing/" class="archive-article-date">
-        <time datetime="2026-12-10T02:33:35.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-10</time>
-</a>
-
-  
-  
-    
-
-  
-  </header>
-  
-  <div class="article-entry" itemprop="articleBody">
-    
-    <p>前面已经实现了带来源的多轮 RAG。现在想单独测试文档拼接和来源去重，却可能遇到一个问题：导入模块时就开始加载嵌入模型，甚至直接进入输入循环。将初始化、主流程和数据处理函数分开后，就可以用固定文档和模拟回答链测试这些功能，省去反复调用模型的开销。</p>
-    
-    <a class="article-more-a" href="/2026/12/10/langchain-offline-testing/#more" target="_blank" rel="noopener">more >></a>
-    
-    
-
-    
-
-    
-
-  </div>
-  <div class="article-info article-info-index">
-    
-    
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">LangChain</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">Python</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">测试</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-    
-	<div class="article-category tagcloud">
-		<i class="icon-book icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="/categories/AI-学习//" class="article-tag-list-link color1">AI 学习</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-
-    
-    <p class="article-more-link">
-      <a class="article-more-a" href="/2026/12/10/langchain-offline-testing/" target="_blank" rel="noopener">展开全文 >></a>
-    </p>
-    
-
-    
-    <div class="clearfix"></div>
-  </div>
-  </div>
-</article>
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        <div class="jump-container" id="js-jump-container" style="display:none;">
-            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
-                <i class="icon-font icon-back"></i>
-            </a>
-            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
-                <i class="icon-font icon-plane jump-plane"></i>
-            </div>
-        </div>
-        
-        
-    </div>
-</aside>
-
-
-
-
-  
-    <article id="post-langchain-structured-output-and-records" class="article article-type-post  article-index" itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
-  
-  
-    <h1 itemprop="name">
-	
-	  <a class="article-title" href="/2026/12/10/langchain-structured-output-and-records/" target="_blank">LangChain 进阶笔记（一）：结构化评分与记录保存</a>
-  
-    </h1>
-  
-
-
-  
-  
-<a href="/2026/12/10/langchain-structured-output-and-records/" class="archive-article-date">
-        <time datetime="2026-12-10T02:33:35.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-10</time>
-</a>
-
-  
-  
-    
-
-  
-  </header>
-  
-  <div class="article-entry" itemprop="articleBody">
-    
-    <p>做编程面试练习时，如果模型只返回“八分，回答不错”这样的文字，阅读起来很方便，但程序还需要从中提取分数。一个简单的做法是将评分拆成 <code>score</code> 和 <code>feedback</code> 两个字段，分别用于分数统计和评语展示，是否及格则由程序统一判断。</p>
-    
-    <a class="article-more-a" href="/2026/12/10/langchain-structured-output-and-records/#more" target="_blank" rel="noopener">more >></a>
-    
-    
-
-    
-
-    
-
-  </div>
-  <div class="article-info article-info-index">
-    
-    
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">LangChain</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">Pydantic</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">结构化输出</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-    
-	<div class="article-category tagcloud">
-		<i class="icon-book icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="/categories/AI-学习//" class="article-tag-list-link color1">AI 学习</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-
-    
-    <p class="article-more-link">
-      <a class="article-more-a" href="/2026/12/10/langchain-structured-output-and-records/" target="_blank" rel="noopener">展开全文 >></a>
-    </p>
-    
-
-    
-    <div class="clearfix"></div>
-  </div>
-  </div>
-</article>
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        <div class="jump-container" id="js-jump-container" style="display:none;">
-            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
-                <i class="icon-font icon-back"></i>
-            </a>
-            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
-                <i class="icon-font icon-plane jump-plane"></i>
-            </div>
-        </div>
-        
-        
-    </div>
-</aside>
-
-
-
-
-  
-    <article id="post-langchain-tool-calling" class="article article-type-post  article-index" itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
-  
-  
-    <h1 itemprop="name">
-	
-	  <a class="article-title" href="/2026/12/10/langchain-tool-calling/" target="_blank">LangChain 进阶笔记（五）：工具调用与失败控制</a>
-  
-    </h1>
-  
-
-
-  
-  
-<a href="/2026/12/10/langchain-tool-calling/" class="archive-article-date">
-        <time datetime="2026-12-10T02:33:35.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-10</time>
-</a>
-
-  
-  
-    
-
-  
-  </header>
-  
-  <div class="article-entry" itemprop="articleBody">
-    
-    <p>以一个简单的算式为例，让模型先计算 127 × 39，再将结果加上 20。程序可能先收到乘法请求，算出 4953 后将结果传回模型，随后再执行加法。整个过程需要模型和程序多次交换消息，直到模型给出最终回答。下面通过这个练习梳理工具调用的完整流程。</p>
-    
-    <a class="article-more-a" href="/2026/12/10/langchain-tool-calling/#more" target="_blank" rel="noopener">more >></a>
-    
-    
-
-    
-
-    
-
-  </div>
-  <div class="article-info article-info-index">
-    
-    
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">LangChain</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">Python</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">工具调用</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-    
-	<div class="article-category tagcloud">
-		<i class="icon-book icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="/categories/AI-学习//" class="article-tag-list-link color1">AI 学习</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-
-    
-    <p class="article-more-link">
-      <a class="article-more-a" href="/2026/12/10/langchain-tool-calling/" target="_blank" rel="noopener">展开全文 >></a>
-    </p>
-    
-
-    
-    <div class="clearfix"></div>
-  </div>
-  </div>
-</article>
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        <div class="jump-container" id="js-jump-container" style="display:none;">
-            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
-                <i class="icon-font icon-back"></i>
-            </a>
-            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
-                <i class="icon-font icon-plane jump-plane"></i>
-            </div>
-        </div>
-        
-        
-    </div>
-</aside>
-
-
-
-
-  
-    <article id="post-langchain-conversational-rag" class="article article-type-post  article-index" itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
   
   
     <h1 itemprop="name">
@@ -678,8 +362,7 @@
 
 
   
-  
-<a href="/2026/12/10/langchain-conversational-rag/" class="archive-article-date">
+  <a href="/2026/12/10/langchain-conversational-rag/" class="archive-article-date">
         <time datetime="2026-12-10T02:33:35.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-10</time>
 </a>
 
@@ -687,6 +370,8 @@
   
     
 
+  
+  
   
   </header>
   
@@ -770,10 +455,342 @@
 
 
   
-    <article id="post-langchain-document-retrieval-and-cache" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-LangChain进阶笔记（五）：工具调用与失败控制" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
+    
       <header class="article-header">
+  
+  
+  
+    <h1 itemprop="name">
+	
+	  <a class="article-title" href="/2026/12/10/langchain-tool-calling/" target="_blank">LangChain 进阶笔记（五）：工具调用与失败控制</a>
+  
+    </h1>
+  
+
+
+  
+  <a href="/2026/12/10/langchain-tool-calling/" class="archive-article-date">
+        <time datetime="2026-12-10T02:33:35.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-10</time>
+</a>
+
+  
+  
+    
+
+  
+  
+  
+  </header>
+  
+  <div class="article-entry" itemprop="articleBody">
+    
+    <p>以一个简单的算式为例，让模型先计算 127 × 39，再将结果加上 20。程序可能先收到乘法请求，算出 4953 后将结果传回模型，随后再执行加法。整个过程需要模型和程序多次交换消息，直到模型给出最终回答。下面通过这个练习梳理工具调用的完整流程。</p>
+    
+    <a class="article-more-a" href="/2026/12/10/langchain-tool-calling/#more" target="_blank" rel="noopener">more >></a>
+    
+    
+
+    
+
+    
+
+  </div>
+  <div class="article-info article-info-index">
+    
+    
+	<div class="article-tag tagcloud">
+		<i class="icon-price-tags icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">LangChain</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">Python</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">工具调用</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+    
+	<div class="article-category tagcloud">
+		<i class="icon-book icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="/categories/AI-学习//" class="article-tag-list-link color1">AI 学习</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+
+    
+    <p class="article-more-link">
+      <a class="article-more-a" href="/2026/12/10/langchain-tool-calling/" target="_blank" rel="noopener">展开全文 >></a>
+    </p>
+    
+
+    
+    <div class="clearfix"></div>
+  </div>
+  </div>
+</article>
+
+<aside class="wrap-side-operation">
+    <div class="mod-side-operation">
+        
+        <div class="jump-container" id="js-jump-container" style="display:none;">
+            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
+                <i class="icon-font icon-back"></i>
+            </a>
+            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
+                <i class="icon-font icon-plane jump-plane"></i>
+            </div>
+        </div>
+        
+        
+    </div>
+</aside>
+
+
+
+
+  
+    <article id="post-LangChain进阶笔记（一）：结构化评分与记录保存" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+  
+  
+  
+    <h1 itemprop="name">
+	
+	  <a class="article-title" href="/2026/12/10/langchain-structured-output-and-records/" target="_blank">LangChain 进阶笔记（一）：结构化评分与记录保存</a>
+  
+    </h1>
+  
+
+
+  
+  <a href="/2026/12/10/langchain-structured-output-and-records/" class="archive-article-date">
+        <time datetime="2026-12-10T02:33:35.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-10</time>
+</a>
+
+  
+  
+    
+
+  
+  
+  
+  </header>
+  
+  <div class="article-entry" itemprop="articleBody">
+    
+    <p>做编程面试练习时，如果模型只返回“八分，回答不错”这样的文字，阅读起来很方便，但程序还需要从中提取分数。一个简单的做法是将评分拆成 <code>score</code> 和 <code>feedback</code> 两个字段，分别用于分数统计和评语展示，是否及格则由程序统一判断。</p>
+    
+    <a class="article-more-a" href="/2026/12/10/langchain-structured-output-and-records/#more" target="_blank" rel="noopener">more >></a>
+    
+    
+
+    
+
+    
+
+  </div>
+  <div class="article-info article-info-index">
+    
+    
+	<div class="article-tag tagcloud">
+		<i class="icon-price-tags icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">LangChain</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">Pydantic</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">结构化输出</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+    
+	<div class="article-category tagcloud">
+		<i class="icon-book icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="/categories/AI-学习//" class="article-tag-list-link color1">AI 学习</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+
+    
+    <p class="article-more-link">
+      <a class="article-more-a" href="/2026/12/10/langchain-structured-output-and-records/" target="_blank" rel="noopener">展开全文 >></a>
+    </p>
+    
+
+    
+    <div class="clearfix"></div>
+  </div>
+  </div>
+</article>
+
+<aside class="wrap-side-operation">
+    <div class="mod-side-operation">
+        
+        <div class="jump-container" id="js-jump-container" style="display:none;">
+            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
+                <i class="icon-font icon-back"></i>
+            </a>
+            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
+                <i class="icon-font icon-plane jump-plane"></i>
+            </div>
+        </div>
+        
+        
+    </div>
+</aside>
+
+
+
+
+  
+    <article id="post-LangChain进阶笔记（四）：代码组织与离线测试" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+  
+  
+  
+    <h1 itemprop="name">
+	
+	  <a class="article-title" href="/2026/12/10/langchain-offline-testing/" target="_blank">LangChain 进阶笔记（四）：代码组织与离线测试</a>
+  
+    </h1>
+  
+
+
+  
+  <a href="/2026/12/10/langchain-offline-testing/" class="archive-article-date">
+        <time datetime="2026-12-10T02:33:35.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-10</time>
+</a>
+
+  
+  
+    
+
+  
+  
+  
+  </header>
+  
+  <div class="article-entry" itemprop="articleBody">
+    
+    <p>前面已经实现了带来源的多轮 RAG。现在想单独测试文档拼接和来源去重，却可能遇到一个问题：导入模块时就开始加载嵌入模型，甚至直接进入输入循环。将初始化、主流程和数据处理函数分开后，就可以用固定文档和模拟回答链测试这些功能，省去反复调用模型的开销。</p>
+    
+    <a class="article-more-a" href="/2026/12/10/langchain-offline-testing/#more" target="_blank" rel="noopener">more >></a>
+    
+    
+
+    
+
+    
+
+  </div>
+  <div class="article-info article-info-index">
+    
+    
+	<div class="article-tag tagcloud">
+		<i class="icon-price-tags icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">LangChain</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">Python</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">测试</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+    
+	<div class="article-category tagcloud">
+		<i class="icon-book icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="/categories/AI-学习//" class="article-tag-list-link color1">AI 学习</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+
+    
+    <p class="article-more-link">
+      <a class="article-more-a" href="/2026/12/10/langchain-offline-testing/" target="_blank" rel="noopener">展开全文 >></a>
+    </p>
+    
+
+    
+    <div class="clearfix"></div>
+  </div>
+  </div>
+</article>
+
+<aside class="wrap-side-operation">
+    <div class="mod-side-operation">
+        
+        <div class="jump-container" id="js-jump-container" style="display:none;">
+            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
+                <i class="icon-font icon-back"></i>
+            </a>
+            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
+                <i class="icon-font icon-plane jump-plane"></i>
+            </div>
+        </div>
+        
+        
+    </div>
+</aside>
+
+
+
+
+  
+    <article id="post-LangChain进阶笔记（二）：文档检索与向量索引缓存" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+  
   
   
     <h1 itemprop="name">
@@ -785,8 +802,7 @@
 
 
   
-  
-<a href="/2026/12/10/langchain-document-retrieval-and-cache/" class="archive-article-date">
+  <a href="/2026/12/10/langchain-document-retrieval-and-cache/" class="archive-article-date">
         <time datetime="2026-12-10T02:33:35.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-10</time>
 </a>
 
@@ -794,6 +810,8 @@
   
     
 
+  
+  
   
   </header>
   
@@ -880,7 +898,9 @@
     <article id="post-LangChain学习笔记" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
+    
       <header class="article-header">
+  
   
   
     <h1 itemprop="name">
@@ -892,8 +912,7 @@
 
 
   
-  
-<a href="/2026/10/29/LangChain%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" class="archive-article-date">
+  <a href="/2026/10/29/LangChain%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" class="archive-article-date">
         <time datetime="2026-10-29T04:00:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-10-29</time>
 </a>
 
@@ -901,6 +920,8 @@
   
     
 
+  
+  
   
   </header>
   
@@ -1180,7 +1201,9 @@
     <article id="post-C++阶段总结" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
+    
       <header class="article-header">
+  
   
   
     <h1 itemprop="name">
@@ -1192,8 +1215,7 @@
 
 
   
-  
-<a href="/2026/09/15/C++%E9%98%B6%E6%AE%B5%E6%80%BB%E7%BB%93/" class="archive-article-date">
+  <a href="/2026/09/15/C++%E9%98%B6%E6%AE%B5%E6%80%BB%E7%BB%93/" class="archive-article-date">
         <time datetime="2026-09-15T07:53:09.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-09-15</time>
 </a>
 
@@ -1201,6 +1223,8 @@
   
     
 
+  
+  
   
   </header>
   
@@ -1340,7 +1364,9 @@
     <article id="post-C++知识总结" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
+    
       <header class="article-header">
+  
   
   
     <h1 itemprop="name">
@@ -1352,8 +1378,7 @@
 
 
   
-  
-<a href="/2026/09/09/C++%E7%9F%A5%E8%AF%86%E6%80%BB%E7%BB%93/" class="archive-article-date">
+  <a href="/2026/09/09/C++%E7%9F%A5%E8%AF%86%E6%80%BB%E7%BB%93/" class="archive-article-date">
         <time datetime="2026-09-09T12:06:05.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-09-09</time>
 </a>
 
@@ -1361,6 +1386,8 @@
   
     
 
+  
+  
   
   </header>
   
@@ -1479,7 +1506,9 @@
     <article id="post-模态分解3：EMD 如何筛出 IMF" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
+    
       <header class="article-header">
+  
   
   
     <h1 itemprop="name">
@@ -1491,8 +1520,7 @@
 
 
   
-  
-<a href="/2026/09/07/%E6%A8%A1%E6%80%81%E5%88%86%E8%A7%A33%EF%BC%9AEMD%20%E5%A6%82%E4%BD%95%E7%AD%9B%E5%87%BA%20IMF/" class="archive-article-date">
+  <a href="/2026/09/07/%E6%A8%A1%E6%80%81%E5%88%86%E8%A7%A33%EF%BC%9AEMD%20%E5%A6%82%E4%BD%95%E7%AD%9B%E5%87%BA%20IMF/" class="archive-article-date">
         <time datetime="2026-09-07T12:00:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-09-07</time>
 </a>
 
@@ -1500,6 +1528,8 @@
   
     
 
+  
+  
   
   </header>
   
@@ -1744,18 +1774,20 @@
   </div>
   
   
-	<script src="/lib/busuanzi.pure.js"></script>
-	
-  
-  
-	
-	<span id="busuanzi_container_site_pv" style="display:none">
-		本站总访问量<span id="busuanzi_value_site_pv"></span>次	
-	        <span class="post-meta-divider" >|</span>
-	</span>
-  	<span id="busuanzi_container_site_uv" style='display:none'>
-  		本站访客数<span id="busuanzi_value_site_uv"></span>人
-  	</span>
+    <div id="site-traffic" class="site-traffic">
+      <span class="visitor-count" data-visitor-count="site_pv">
+  <i class="icon icon-statistics" aria-hidden="true"></i>
+  <span>全站访问量</span>
+  <span class="visitor-count-result" aria-live="polite">
+    <strong data-visitor-value>—</strong><span data-visitor-unit hidden> 次</span>
+  </span>
+  <small class="visitor-count-demo" data-visitor-demo hidden>本地示例</small>
+</span>
+
+    </div>
+    <script defer src="/lib/visitor-counter.js"
+            data-visitor-counter data-site-url="https://ylanren.github.io"
+            data-endpoint="https://events.vercount.one/api/v2/log"></script>
   
 </footer>
 
